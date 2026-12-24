@@ -6,7 +6,7 @@ const at = args.includes('--at') ? args[args.indexOf('--at') + 1].split(',').map
 (async () => {
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
   const srv = http.createServer((q, r) => { try { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\//, '') || 'index.html'); r.setHeader('Content-Type', mime[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)); } catch (e) { r.statusCode = 404; r.end(); } }).listen(0);
-  const url = `http://localhost:${srv.address().port}/index.html`, browser = await chromium.launch();
+  const url = `http://localhost:${srv.address().port}/${args.includes('--page')?args[args.indexOf('--page')+1]:'index.html'}`, browser = await chromium.launch();
   const open = async () => { const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } }); await p.addInitScript(() => { window.__capture = true; }); await p.goto(url); await p.waitForFunction('window.ready'); return p; };
   if (at) { const p = await open(); for (const t of at) { await p.evaluate(t => render(t), t); await (await p.$('#c')).screenshot({ path: out.replace(/(\.\w+)$/, `-${t}$1`) }); } await browser.close(); srv.close(); return; }
   const fdir = fs.mkdtempSync(path.join(os.tmpdir(), 'xmas-')), N = FPS * T; let next = 0;
