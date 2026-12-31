@@ -37,9 +37,9 @@ function render(logo){
  lamp(375,565,160,44,1,820,190,.34);            // hero lamp
  // big 2027 in the beam
  x.save();x.font='900 250px Inter, sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
- const dig=[['20',885],['27',1060]];
+ const dig=[['20',885],['27',1075]];
  dig.forEach(([t,y],i)=>{x.save();const gr=x.createLinearGradient(0,y-185,0,y+20);
-  if(i==0){gr.addColorStop(0,'rgba(255,255,255,.96)');gr.addColorStop(1,'rgba(235,235,240,.78)');}else{gr.addColorStop(0,'rgba(215,215,220,.55)');gr.addColorStop(1,'rgba(180,180,190,0)');}
+  if(i==0){gr.addColorStop(0,'rgba(255,255,255,.96)');gr.addColorStop(1,'rgba(235,235,240,.78)');}else{gr.addColorStop(0,'rgba(235,235,240,.85)');gr.addColorStop(1,'rgba(200,200,210,.22)');}
   x.fillStyle=gr;x.shadowColor='rgba(255,255,255,.35)';x.shadowBlur=40;x.fillText(t,375,y);x.restore();});
  x.restore();
  // dust sparkles in the beam
